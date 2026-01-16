@@ -393,7 +393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   time: 0
-  timeScaling: 0.025
+  timeScaling: 0.05
   timeScaleFactor: 0
   cubes: []
   CEUI: {fileID: 492867129}
@@ -428,7 +428,7 @@ MonoBehaviour:
   - {x: -3.5, y: -3.5, z: 0}
   - {x: -3.5, y: -3.5, z: 3.5}
   - {x: -3.5, y: -3.5, z: -3.5}
-  numCubes: 4
+  numCubes: 10
 --- !u!114 &492867129
 MonoBehaviour:
   m_ObjectHideFlags: 0
