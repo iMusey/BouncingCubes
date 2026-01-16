@@ -120,4 +120,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healing: 1
   size: 0.1
-  growthSpeed: 0.5
+  growthSpeed: 0.2

@@ -19,7 +19,10 @@ public class Leaderboard : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        for (int i = 0; i < cubes.Length; i++)
+        {
+            txt[i].text = "     " + cubes[i].hp.ToString();
+        }
     }
 
     public void CreateCards()
@@ -27,8 +30,15 @@ public class Leaderboard : MonoBehaviour
         txt = new Text[cubes.Length];
         for(int i = 0; i < cubes.Length; i++)
         {
-            txt[i] = Instantiate(SO.card).GetComponent<Text>();
-            txt[i].transform.parent = this.transform;
+            GameObject go = Instantiate(SO.card);
+            txt[i] = go.GetComponentInChildren<Text>();
+            go.transform.SetParent(gameObject.transform);
+
+            Color txtcolor = (4 * SO.colors[i] + 2 * Color.black) / 6;
+            Color bgcolor = (3 * SO.colors[i] + 3 * Color.white) / 6;
+            bgcolor.a = bgcolor.a * 0.25f;
+            txt[i].color = txtcolor;
+            go.GetComponent<Image>().color = bgcolor;
         }
     }
 }

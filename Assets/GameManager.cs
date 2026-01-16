@@ -10,8 +10,11 @@ public class GameManager : MonoBehaviour
 
     public static GameManager instance;
 
+    public CubeScript[] cubes;
 
+    public CubeEffectUI CEUI;
     public Leaderboard lb;
+    public Canvas canvas;
 
     public storage SO;
 
@@ -24,6 +27,10 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         instance = this;
+
+        cubes = new CubeScript[numCubes];
+
+        CEUI.markers = new GameObject[numCubes];
 
         StartGame();
 
@@ -50,7 +57,14 @@ public class GameManager : MonoBehaviour
             // initialize cube
             CubeScript cb = Instantiate(SO.cube).GetComponent<CubeScript>();
 
+            // initialize marker
+            GameObject m = Instantiate(SO.marker);
+            m.transform.SetParent(canvas.transform);
+
+            CEUI.markers[i] = m;
+
             // add to lb
+            cubes[i] = cb;
             lb.cubes[i] = cb;
 
             // assign material
@@ -76,5 +90,7 @@ public class GameManager : MonoBehaviour
             }
             spawns = newspawns;
         }
+
+        lb.CreateCards();
     }
 }
